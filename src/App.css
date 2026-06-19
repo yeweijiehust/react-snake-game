@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f0f23;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.score {
+  color: #e0e0e0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.history-btn {
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e0e0e0;
+  background: #2e304a;
+  border: 1px solid #3d3f5c;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.history-btn:hover {
+  background: #3d3f5c;
+}
+
+.locale-btn {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid #2e304a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  min-width: 44px;
+}
+
+.locale-btn:hover {
+  color: #e0e0e0;
+  border-color: #3d3f5c;
+}
+
+.canvas-wrapper {
+  position: relative;
+  border: 2px solid #2e304a;
+  border-radius: 4px;
+  box-shadow: 0 0 30px rgba(78, 84, 200, 0.15);
+  line-height: 0;
+}
+
+canvas {
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.ready-title {
+  color: #4CAF50;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ready-hint {
+  color: #e0e0e0;
+  font-size: 20px;
+  margin: 0;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.gameover-title {
+  color: #FF5252;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.gameover-score {
+  color: #e0e0e0;
+  font-size: 20px;
+  margin: 0;
+}
+
+.restart-btn {
+  margin-top: 8px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #4CAF50;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.restart-btn:hover {
+  background: #43A047;
+}
+
+.restart-btn:focus-visible {
+  outline: 2px solid #81C784;
+  outline-offset: 2px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+}
+
+.modal-content {
+  background: #1a1a2e;
+  border: 1px solid #2e304a;
+  border-radius: 8px;
+  padding: 24px;
+  min-width: 360px;
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  color: #e0e0e0;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #e0e0e0;
+}
+
+.empty-state {
+  color: #6b7280;
+  text-align: center;
+  padding: 32px 0;
+  font-size: 16px;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.records-table th {
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2e304a;
+}
+
+.records-table td {
+  color: #e0e0e0;
+  font-size: 15px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #252742;
+}
+
+.records-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.records-table tbody tr:last-child td {
+  border-bottom: none;
+}
